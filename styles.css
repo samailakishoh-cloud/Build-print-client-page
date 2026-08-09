@@ -1,0 +1,507 @@
+/* =========================================================
+   PulseCare — Testimonials Page
+   ========================================================= */
+
+:root {
+  --navy: #0e3a5c;
+  --navy-dark: #0a2e4a;
+  --sky: #4fc3e0;
+  --sky-light: #eaf7fb;
+  --page-bg: #f3fafd;
+  --text-dark: #16324a;
+  --text-body: #55697b;
+  --white: #ffffff;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --shadow-card: 0 4px 14px rgba(14, 58, 92, 0.1);
+  --shadow-card-hover: 0 10px 24px rgba(14, 58, 92, 0.16);
+  --max-width: 1100px;
+  --transition: 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--page-bg);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: "Poppins", "Inter", sans-serif;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   HEADER / NAVBAR
+   ========================================================= */
+
+.site-header {
+  background: var(--navy);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--white);
+}
+
+/* Logo image slot — drop your real logo at images/logo.png.
+   Works with square, wide, or transparent-background logos. */
+.logo-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-brand .logo-img {
+  width: 36px;
+  height: 36px;
+}
+
+/* Applied automatically (via onerror in the HTML) until a real
+   logo file exists at images/logo.png, so no broken-image icon
+   ever shows — the wordmark below just stands alone instead.
+   This rule stops doing anything once your logo is in place. */
+.logo-img--missing {
+  display: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  transition: color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--sky);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-toggle .bar {
+  width: 100%;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================================
+   TESTIMONIALS
+   ========================================================= */
+
+.testimonials {
+  padding: 56px 0 64px;
+}
+
+.testimonials h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+}
+
+.testimonials-subtitle {
+  margin-top: 12px;
+  max-width: 620px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.testimonial-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.testimonial-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-body {
+  position: relative;
+  padding: 22px 24px 60px;
+  flex: 1;
+}
+
+.card-body p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-body);
+  padding-right: 72px;
+}
+
+.avatar {
+  position: absolute;
+  right: 24px;
+  bottom: -8px;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 4px solid var(--white);
+  box-shadow: 0 2px 8px rgba(14, 58, 92, 0.2);
+  transition: transform var(--transition);
+}
+
+.testimonial-card:hover .avatar {
+  transform: scale(1.06);
+}
+
+.card-footer {
+  padding: 14px 24px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+.footer-navy {
+  background: var(--navy);
+}
+
+.footer-sky {
+  background: var(--sky);
+}
+
+/* =========================================================
+   CTA / STATEMENT
+   ========================================================= */
+
+.cta {
+  background: var(--white);
+  padding: 56px 20px;
+}
+
+.cta p {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--navy);
+}
+
+.cta .highlight {
+  color: var(--sky);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+
+
+.footer-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--navy-dark);
+  opacity: 0.75;
+}
+
+.footer-top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+  padding: 48px 20px 40px;
+}
+
+.footer-brand {
+  max-width: 320px;
+}
+
+.footer-brand .logo {
+  font-size: 1.2rem;
+}
+
+.footer-brand p {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-col h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sky);
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col a {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color var(--transition);
+}
+
+.footer-col a:hover,
+.footer-col a:focus-visible {
+  color: var(--sky);
+}
+
+.social-list {
+  flex-direction: row !important;
+  gap: 10px !important;
+}
+
+.social-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.social-list a:hover,
+.social-list a:focus-visible {
+  border-color: var(--sky);
+  color: var(--sky);
+}
+
+.footer-copyright {
+  position: relative;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px 20px;
+}
+
+.footer-notice {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(234, 247, 251, 0.97);
+  color: var(--navy);
+  padding: 16px 20px;
+}
+
+.footer-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer-notice p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .testimonial-grid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--navy);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition);
+  }
+
+  .nav-links.open {
+    max-height: 260px;
+  }
+
+  .nav-links li {
+    padding: 0 20px;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .testimonials h1 {
+    font-size: 1.5rem;
+  }
+
+  .cta p {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-body {
+    padding: 20px 20px 56px;
+  }
+
+  .card-body p {
+    padding-right: 64px;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    right: 20px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 32px;
+  }
+}
+
+
+
+.site-footer{
+  background:url("contact us  BGRN.jpg") center center/cover no-repeat;
+ position:relative;
+}
+
+.footer-bg{
+    width:100%;
+    padding:100px 5% 100px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:20px;
+}
+
+
+
+
